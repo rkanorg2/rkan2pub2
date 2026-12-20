@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Web Application Test</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f2f6fc;
+      margin: 0;
+      color: #172b4d;
+    }
+    header {
+      background: #063b70;
+      color: white;
+      padding: 24px;
+    }
+    main {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    input, button {
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #aaa; }
+    button {
+      background: #0078d4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background: #005a9e; }
+    #result { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Security Test Portal</h2>
+    Azure Static Web Apps Demo
+  </header>
+  <main>
+    <div class="card">
+      <h1>Azure Web Application Test</h1>
+      <p>検証用のサンプル Web アプリケーションです。</p>
+      <h3>Interactive Test</h3>
+      <label for="username">名前を入力してください</label><br>
+      <input id="username" placeholder="Your name">
+      <button onclick="runTest()">Run Test</button>
+      <p id="result" role="status"></p>
+    </div>
+  </main>
+  <script>
+    function runTest() {
+      const name = document.getElementById("username").value;
+      document.getElementById("result").textContent =
+        name.trim() ? "Hello, " + name + "!" : "名前を入力してください";
+    }
+  </script>
+</body>
+</html>
